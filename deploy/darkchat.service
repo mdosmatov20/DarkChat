@@ -1,0 +1,27 @@
+# Install:  sudo cp deploy/darkchat.service /etc/systemd/system/
+#           sudo systemctl daemon-reload && sudo systemctl enable --now darkchat
+[Unit]
+Description=DarkChat
+After=network.target
+
+[Service]
+Type=simple
+User=darkchat
+WorkingDirectory=/opt/darkchat
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=TRUST_PROXY=1
+Environment=DB_FILE=/var/lib/darkchat/darkchat.db
+Environment=ADMIN_PASSWORD_FILE=/var/lib/darkchat/admin-password.txt
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server.js
+Restart=on-failure
+RestartSec=3
+StateDirectory=darkchat
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/darkchat
+
+[Install]
+WantedBy=multi-user.target

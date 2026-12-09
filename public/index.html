@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0d0f14">
+  <title>DarkChat</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/fx.css">
+  <link rel="stylesheet" href="/chat-features.css">
+</head>
+<body>
+  <main id="auth" class="auth" hidden>
+    <canvas class="fxbg" aria-hidden="true"></canvas>
+    <span class="orb o1" aria-hidden="true"></span>
+    <span class="orb o2" aria-hidden="true"></span>
+    <span class="orb o3" aria-hidden="true"></span>
+    <div class="auth-top"><div data-lang-host></div></div>
+    <form id="authForm" class="auth-card" autocomplete="on">
+      <div class="logo big" aria-hidden="true"><svg class="ico"><use href="/icons.svg#i-logo"/></svg></div>
+      <h1 class="wordmark">DarkChat</h1>
+      <p class="tag" data-i18n="tagline">Fast. Private. Beautifully dark.</p>
+      <p class="sub" id="authSub" data-i18n="sub.login">Sign in to continue</p>
+      <div class="tabs" role="tablist">
+        <span class="tab-pill" aria-hidden="true"></span>
+        <button type="button" id="tabLogin" class="tab active" role="tab" data-i18n="tab.login">Sign in</button>
+        <button type="button" id="tabRegister" class="tab" role="tab" data-i18n="tab.register">Create account</button>
+      </div>
+      <label><span data-i18n="f.username">Username</span>
+        <input id="fUser" name="username" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" data-i18n-ph="f.username.ph" placeholder="letters, digits, _">
+      </label>
+      <label id="rowDisplay" hidden><span data-i18n="f.display">Display name</span>
+        <input id="fDisplay" name="display" maxlength="30" data-i18n-ph="f.display.ph" placeholder="How others see you">
+      </label>
+      <label><span data-i18n="f.password">Password</span>
+        <input id="fPass" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200" data-i18n-ph="f.password.ph" placeholder="At least 8 characters">
+      </label>
+      <p id="authErr" class="err" role="alert"></p>
+      <button class="primary" id="authBtn" type="submit" data-i18n="tab.login">Sign in</button>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside id="side" class="side" aria-label="Conversations" data-i18n-aria="side.aria">
+      <div class="side-top">
+        <div class="brand"><span class="logo" aria-hidden="true"><svg class="ico"><use href="/icons.svg#i-logo"/></svg></span><strong class="wordmark">DarkChat</strong></div>
+        <div class="side-actions">
+          <a id="adminLink" class="icon" href="/admin" data-i18n-title="admin.panel" title="Admin panel" hidden><svg class="ico"><use href="/icons.svg#i-shield"/></svg></a>
+          <div data-lang-host></div>
+          <button id="themeBtn" class="icon theme-btn" data-i18n-title="theme" title="Toggle theme">
+            <svg class="ico sun"><use href="/icons.svg#i-sun"/></svg><svg class="ico moon"><use href="/icons.svg#i-moon"/></svg>
+          </button>
+          <button id="notifyBtn" class="icon notice-bell" type="button" data-i18n-title="notify"><svg class="ico" aria-hidden="true"><use href="/icons.svg#i-bell"/></svg><span id="notifyCount" hidden></span></button>
+          <button id="profileBtn" class="icon" data-i18n-title="profile" title="Profile"><svg class="ico"><use href="/icons.svg#i-user"/></svg></button>
+        </div>
+      </div>
+      <div class="search">
+        <svg class="ico" aria-hidden="true"><use href="/icons.svg#i-search"/></svg>
+        <input id="search" type="search" data-i18n-ph="search.ph" placeholder="Search messages…" autocomplete="off" data-i18n-aria="search.ph" aria-label="Search messages">
+      </div>
+      <nav id="rooms" class="rooms"></nav>
+      <div id="results" class="results" hidden></div>
+      <div class="me-card"><span id="meAvatarSlot"></span><div class="me-text"><b id="meName"></b><small id="meUser"></small></div></div>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <section class="chat" aria-label="Chat">
+      <div id="chatWall" class="chat-wall" aria-hidden="true"></div>
+      <header class="chat-head">
+        <button id="menuBtn" class="icon menu" data-i18n-title="menu.open" aria-label="Open conversations"><svg class="ico"><use href="/icons.svg#i-menu"/></svg></button>
+        <button id="peerProfile" class="icon" type="button" data-i18n-title="profile" hidden></button>
+        <div class="titles"><h2 id="roomTitle"></h2><p id="roomSub"></p></div>
+        <div class="chat-actions">
+          <button id="roomSearch" class="icon" type="button" data-i18n-title="search.room"><svg class="ico" aria-hidden="true"><use href="/icons.svg#i-search"/></svg></button>
+          <button id="wallBtn" class="icon" type="button" data-i18n-title="wall" hidden><svg class="ico" aria-hidden="true"><use href="/icons.svg#i-wall"/></svg></button>
+          <button id="callBtn" class="icon" type="button" data-i18n-title="call.actions" aria-haspopup="dialog" hidden><svg class="ico" aria-hidden="true"><use href="/icons.svg#i-phone"/></svg></button>
+        </div>
+        <button id="leaveBtn" class="ghost" data-i18n="leave" hidden>Leave</button>
+        <button id="aiBtn" class="icon ai-btn" data-i18n-title="ai.open" title="Ask DarkAI"><svg class="ico"><use href="/icons.svg#i-sparkles"/></svg></button>
+      </header>
+      <div id="list" class="list" aria-live="polite"></div>
+      <button id="toBottom" class="fab" data-i18n-title="jump.bottom" title="Latest messages" hidden>
+        <svg class="ico"><use href="/icons.svg#i-arrow-down"/></svg><span id="toBottomN" class="fab-n" hidden></span>
+      </button>
+      <div id="typing" class="typing" aria-live="polite"></div>
+      <footer class="composer">
+        <div id="replyBar" class="replybar" hidden></div>
+        <div id="composerExtras" class="composer-extras">
+          <button id="attachBtn" class="icon" type="button" data-i18n-title="attach"><svg class="ico" aria-hidden="true"><use href="/icons.svg#i-attach"/></svg></button>
+          <button id="pollBtn" class="icon" type="button" data-i18n-title="poll.create"><svg class="ico" aria-hidden="true"><use href="/icons.svg#i-poll"/></svg></button>
+          <button id="formatBtn" class="icon" type="button" data-i18n-title="format" aria-controls="formatHost" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="/icons.svg#i-bold"/></svg></button>
+          <div id="formatHost" hidden></div>
+        </div>
+        <div class="row">
+          <textarea id="input" rows="1" maxlength="4000" data-i18n-ph="composer.ph" placeholder="Write a message…" data-i18n-aria="composer.aria" aria-label="Message"></textarea>
+          <button id="sendBtn" class="send" data-i18n-title="send" aria-label="Send"><svg class="ico"><use href="/icons.svg#i-send"/></svg></button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+  <script src="/i18n.js" defer></script>
+  <script src="/fx.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/chat-features.js" defer></script>
+  <script src="/calls.js" defer></script>
+  <script src="/notifications.js" defer></script>
+  <script src="/ai.js" defer></script>
+</body>
+</html>

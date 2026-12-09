@@ -1,0 +1,10 @@
+node_modules/
+data/*
+!data/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+admin-password.txt
+darkai-config.key
+node_modules/
+.env

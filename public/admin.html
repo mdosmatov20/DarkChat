@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>DarkChat admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/fx.css">
+  <link rel="stylesheet" href="/chat-features.css">
+</head>
+<body>
+  <main id="login" class="auth" hidden>
+    <canvas class="fxbg" aria-hidden="true"></canvas>
+    <span class="orb o1" aria-hidden="true"></span>
+    <span class="orb o2" aria-hidden="true"></span>
+    <span class="orb o3" aria-hidden="true"></span>
+    <div class="auth-top"><div data-lang-host></div></div>
+    <form id="loginForm" class="auth-card">
+      <div class="logo big" aria-hidden="true"><svg class="ico"><use href="/icons.svg#i-shield"/></svg></div>
+      <h1 class="wordmark" data-i18n="a.title">Admin</h1>
+      <p class="sub" data-i18n="a.signin.sub">Sign in with an admin account</p>
+      <label><span data-i18n="f.username">Username</span> <input id="lUser" autocomplete="username" required maxlength="20"></label>
+      <label><span data-i18n="f.password">Password</span> <input id="lPass" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <p id="lErr" class="err" role="alert"></p>
+      <button class="primary" type="submit" data-i18n="tab.login">Sign in</button>
+    </form>
+  </main>
+
+  <div id="panel" class="adm" hidden>
+    <div class="adm-top">
+      <h1 class="wordmark" data-i18n="a.panel.title">DarkChat admin</h1>
+      <nav>
+        <span id="adminLive" class="live-state" role="status"></span>
+        <div data-lang-host></div>
+        <a href="/" data-i18n="a.back">Back to chat</a>
+        <button id="logout" class="btn" data-i18n="signout">Sign out</button>
+      </nav>
+    </div>
+    <div id="stats" class="stats"></div>
+    <div class="atabs" role="tablist">
+      <button class="atab active" data-tab="users" data-i18n="a.tab.users">Users</button>
+      <button class="atab" data-tab="rooms" data-i18n="channels">Channels</button>
+      <button class="atab" data-tab="messages" data-i18n="a.tab.messages">Messages</button>
+      <button class="atab" data-tab="log" data-i18n="a.tab.log">Activity log</button>
+    </div>
+    <div id="bar" class="bar"><input id="q" type="search" data-i18n-ph="a.search.ph" placeholder="Search…" data-i18n-aria="a.search.ph" aria-label="Search"></div>
+    <div id="note" class="note"></div>
+    <div class="tbl"><div id="view"></div></div>
+  </div>
+  <script src="/i18n.js" defer></script>
+  <script src="/fx.js" defer></script>
+  <script src="/admin.js" defer></script>
+</body>
+</html>
