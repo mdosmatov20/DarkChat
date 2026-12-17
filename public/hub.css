@@ -1,0 +1,192 @@
+dialog.wallet.premium .settings-list [hidden],.hub-pane [hidden]{display:none!important}
+dialog.wallet.premium .hub-find{position:sticky;top:46px;z-index:5;background:var(--sheet);padding:12px 14px;margin:2px 0 6px;border-radius:14px}
+dialog.wallet.premium .settings-title{top:0;min-height:46px;margin-bottom:0;z-index:6}
+.settings-list button{white-space:normal;line-height:1.35;gap:9px}
+.hub-pane,.desk{overflow-wrap:anywhere;text-align:left}
+.hub-pane :is(textarea,input,select),.desk textarea{width:100%;padding:11px 10px;border:1px solid #829ac577;border-radius:12px;box-sizing:border-box;color:inherit;background:#7195bc13;font:inherit}
+.hub-pane label{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid #899bc533;padding:6px 0}
+.hub-pane label select{max-width:56%}
+.hub-pane label input[type=checkbox]{width:20px;min-height:20px;height:20px;margin:0}
+.hub-pane article,.desk article,.public-card{padding:14px;margin:12px 0;border:1px solid #98abd643;background:#728fb511;border-radius:16px}
+.hub-pane p,.desk p{white-space:pre-wrap;line-height:1.5}
+.hub-action,.desk .btn{display:block;margin:7px 0;padding:12px 15px;background:#6d96ff29;color:inherit;border:1px solid #789aff38;border-radius:13px;width:100%;cursor:pointer;white-space:normal}
+.hub-action:hover,.desk .btn:hover{background:#719aff55}
+.hub-pane progress{width:100%;accent-color:var(--focus)}
+.hub-pane .message-files{max-width:100%}
+dialog.desk{padding:18px;max-height:88dvh;overflow:auto;width:min(440px,92vw)}
+.public-card{display:flex;flex-direction:column;align-items:center;gap:12px;background:radial-gradient(ellipse at top,#5e9bff4a,transparent 80%)}
+.public-card .avatar{width:76px;height:76px;font-size:28px;border-radius:26px}
+.public-card strong{font-size:20px}
+[data-gradient=ocean]{--grad:linear-gradient(110deg,#08a7ba,#7580ff,#08a7ba)}
+[data-gradient=rose]{--grad:linear-gradient(110deg,#f34278,#a477ff,#f34278)}
+[data-gradient=gold]{--grad:linear-gradient(110deg,#d27a00,#fdb72d,#d27a00)}
+#app [data-gradient]:not([data-gradient=""]),.public-card [data-gradient]:not([data-gradient=""]){background:var(--grad);background-size:200%;background-clip:text;color:transparent;font-weight:750}
+#app[data-personal-theme=Lagoon],dialog.wallet.premium [data-product=Lagoon]{--tone:#007576;--wash:#16c7b529;--accent:#00ac9a}
+#app[data-personal-theme=Cherry],dialog.wallet.premium [data-product=Cherry]{--tone:#ad305f;--wash:#eb478927;--accent:#eb5b8b}
+#app[data-personal-theme=Forest],dialog.wallet.premium [data-product=Forest]{--tone:#206543;--wash:#2eab6d29;--accent:#4eb779}
+dialog.wallet.premium .hub-pane button[data-product]{background:var(--tone,var(--field));color:var(--ink)}
+dialog.wallet.premium .hub-pane button:is([data-product=Lagoon],[data-product=Cherry],[data-product=Forest]){color:white}
+#app[data-personal-theme]:not([data-personal-theme=""]) .msg.mine .bubble{background:var(--tone);color:white}
+#app[data-personal-font=serif] .bubble{font-family:Georgia,serif}
+#app[data-personal-font=monospace] .bubble{font-family:monospace}
+#app[data-personal-font=rounded] .bubble{font-family:ui-rounded,"Trebuchet MS",sans-serif}
+#app[data-personal-bubble=square] .msg .bubble{border-radius:5px}
+#app[data-personal-bubble=pill] .msg .bubble{border-radius:26px}
+#app[data-personal-bubble=outline] .msg .bubble{border:2px solid var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ [data-gradient]:not([data-gradient=""]){animation:flow 4s linear infinite}
+ .avatar[data-motion=spin]{animation:tilt 3s ease-in-out infinite alternate}
+ .avatar[data-motion=float]{animation:updown 2s ease-in-out infinite alternate}
+}
+@keyframes flow{to{background-position:200%}}
+@keyframes tilt{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes updown{to{transform:translateY(-4px)}}
+:root[data-look=iris], [data-color=iris],.palette [data-look=iris]{--tint:#5d43e9;--lift:#8664ff}
+:root[data-look=sage], [data-color=sage],.palette [data-look=sage]{--tint:#34725b;--lift:#8cad90}
+:root[data-look=coral], [data-color=coral],.palette [data-look=coral]{--tint:#bd425c;--lift:#f38380}
+:root[data-look=nova], [data-color=nova],.palette [data-look=nova]{--tint:#7c38d8;--lift:#df5abb}
+:root[data-look]:is([data-look=iris],[data-look=sage],[data-look=coral],[data-look=nova]){
+ --tone:var(--tint);--accent:var(--tint);--accent2:var(--tint);--bg:color-mix(in srgb,var(--tint) 5%,white);--rail:color-mix(in srgb,var(--tint) 8%,white);--panel2:color-mix(in srgb,var(--tint) 6%,white);--line:color-mix(in srgb,var(--tint) 13%,#fafafa);--text:#1e2132;--panel:#fff;--theirs:#fff;--muted:#68697e;--art:transparent;
+ --scene:radial-gradient(ellipse at 30% -10%,var(--lift),transparent 57%),var(--bg);--ink:var(--text);--soft:var(--muted);--stroke:var(--line);--field:color-mix(in srgb,var(--panel) 86%,transparent);--sheet:var(--panel);--focus:var(--accent);--cta:linear-gradient(120deg,var(--lift),var(--tint));--on:white;--mark:white;
+}
+:root[data-theme=dark]:is([data-look=iris],[data-look=sage],[data-look=coral],[data-look=nova]){
+ --text:#f9f8ff;--muted:#b5b5c6;--accent:color-mix(in srgb,var(--lift) 70%,white);--bg:#0f1019;--panel:#191a27;--panel2:#242636;--theirs:#282a3c;--line:#ffffff17;--rail:#12131d;--scene:radial-gradient(ellipse at 35% -5%,var(--tint),transparent 49%),var(--bg)
+}
+:is([data-look=iris],[data-look=sage],[data-look=coral],[data-look=nova]) #authForm{background:color-mix(in srgb,var(--panel) 91%,transparent)}
+.palette [data-look]:is([data-look=iris],[data-look=sage],[data-look=coral],[data-look=nova]) i{background:linear-gradient(125deg,var(--lift),var(--tint))}
+.palette [data-look]:is([data-look=iris],[data-look=sage],[data-look=coral],[data-look=nova]) i b:nth-child(2){background:var(--tint);border:1px solid #ffffff77}
+.palette>div button{min-width:0}
+#app .contacts{display:flex;gap:10px;padding:5px 16px 20px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.contacts button,.detail-actions button,.room-links button{border:0;background:none;color:inherit;cursor:pointer;display:flex;align-items:center;gap:7px;padding:0}
+.contacts button,.detail-actions button{flex-direction:column;flex:none;width:55px;font-size:11px}
+.contacts button>span:last-child{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .contacts :is(i,.avatar){width:42px;height:42px;display:grid;place-items:center;border-radius:50%;outline:1.5px solid #ffffff7a;outline-offset:2px}
+.contacts i{background:#ffffff25}
+#app #side{background:linear-gradient(135deg,var(--tone),var(--lift,var(--tone)) 190px)}
+#app #side .side-top,#app #side .contacts{color:white}
+#app #side .brand .wordmark{-webkit-text-fill-color:white}
+#app #side .search{background:var(--panel);padding-top:17px;border-radius:25px 25px 0 0}
+#app #side .search>.ico{top:calc(50% + 2px)}
+#app #side :is(#filters,#rooms,#results){background:var(--panel)}
+#app #side #filters{gap:3px;scrollbar-width:none}
+#app #side #filters button{font-size:12px;padding:8px}
+#app #side #filters button[aria-pressed=true]{background:var(--tone);color:white}
+#app #side .room-item.active{background:var(--wash)}
+#app .room-detail{display:none}
+#app .extra-toggle{display:none}
+#app .composer{border-radius:24px;box-shadow:0 8px 30px #1728460d}
+#app .bubble{overflow-wrap:anywhere}
+#app .sticker-art{display:block;padding:14px 8px;letter-spacing:1px;font:600 23px system-ui;transform:rotate(-4deg)}
+#app .chat-wall:empty:not([data-wall]),#app .chat-wall:empty[data-wall=""]{background:radial-gradient(ellipse at 90% 0%,var(--wash),transparent 75%);opacity:.7}
+:root[data-look=nova] #app .chat-wall:empty[data-wall=""]{background:radial-gradient(ellipse at 90% 4%,#be4aff41,transparent 46%),radial-gradient(ellipse at 5% 98%,#ca267330,transparent 42%)}
+@media(min-width:1180px){
+ #app{grid-template-columns:384px minmax(0,1fr) 260px}
+ #app .room-detail{display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);gap:16px;padding:24px 21px;overflow:auto}
+ .room-detail h4{color:var(--muted);font:650 11px system-ui;letter-spacing:1.4px;text-transform:uppercase;margin:8px 0 0}
+ .detail-id{text-align:center;display:grid;justify-items:center;gap:7px;padding:6px 0}
+ .detail-id>i,#app .detail-id .avatar{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font-size:30px;background-color:var(--wash);color:var(--accent)}
+ .detail-id i svg{width:34px;height:34px}
+ .detail-id strong{font-size:18px;overflow-wrap:anywhere}
+ .detail-id small{color:var(--muted);font-size:12px}
+ .detail-actions{display:flex;justify-content:space-around;padding-bottom:18px;border-bottom:1px solid var(--line)}
+ .detail-actions svg{background:var(--wash);color:var(--accent);width:39px;height:39px;padding:10px;border-radius:50%}
+ .design-dots{display:grid;grid-template-columns:repeat(4,1fr);place-items:center;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+ .design-dots button{width:30px;height:30px;border:0;border-radius:50%;background:linear-gradient(125deg,var(--lift),var(--tint));cursor:pointer}
+ .design-dots [data-color=glass]{background:#21b9dc}.design-dots [data-color=purple]{background:#41205e}.design-dots [data-color=blue]{background:#1874d7}.design-dots [data-color=ivory]{background:#ccb599}
+ .design-dots [aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
+ .room-links button{width:100%;padding:12px 5px;gap:12px;font:500 13px system-ui;text-align:left}
+ .room-links button:hover{background:var(--wash);border-radius:12px}
+ .room-links svg{color:var(--accent);width:18px}
+}
+@media(max-width:800px){
+ #app #side{width:100vw}
+ #app #side .side-actions :is(.icon,.lang-btn){color:white}
+ #app #side .side-actions .lang-btn{background:#ffffff22}
+ #app #side .side-top{padding-bottom:14px}
+ #app .contacts{gap:13px}
+ #app .extra-toggle{display:grid;background:var(--wash);border-radius:50%;color:var(--accent);width:36px;height:36px}
+ #app .composer-extras:not(.expanded):not(:has(#formatHost:not([hidden])))>:not(.extra-toggle){display:none}
+ #app .composer-extras.expanded{flex-basis:100%;justify-content:space-evenly;padding:0 0 4px}
+ #app .expanded .extra-toggle svg{transform:rotate(45deg)}
+ #app .chat-head{background:var(--tone);color:white;border-bottom:0}
+ #app .chat-head :is(.icon,.titles p,.titles h2){color:white}
+ #app #roomMark,#app .ai-btn{background:#ffffff23;color:white}
+ #app .chat-head .ai-btn{color:white}
+ #app .chat{background:var(--bg)}
+ #app .chat-wall{opacity:1!important;border-radius:25px 25px 0 0;top:63px;overflow:hidden}
+ #app .list{border-radius:25px 25px 0 0}
+ #app .chat-wall[data-wall]:not([data-wall=""]){background:var(--bg)}
+}
+#app .room-detail .detail-id .avatar{color:white}
+dialog.wallet.premium .hub-pane button[data-product]{color:#fff}
+dialog.wallet.premium .hub-pane button[data-product]:disabled{opacity:1;filter:saturate(.55)}
+dialog.wallet.premium:has(.hub-pane){background:var(--sheet)}
+dialog.wallet.premium:has(.hub-pane) h2{font-size:22px;letter-spacing:-.55px;line-height:1.2}
+#app #side .contacts button{font-weight:600}
+@media(max-width:800px){
+ #app .chat-head{box-shadow:0 20px 0 var(--tone)}
+ #app .chat-wall:empty[data-wall=""]{background-color:var(--bg)}
+ #app .chat-head .titles h2{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #app .chat-head .titles{min-width:0}
+}
+@media(max-width:420px){#app #side .side-top{gap:3px;padding-inline:10px}#side .side-actions{gap:1px}#side .side-actions .icon{width:28px}#side .brand .wordmark{font-size:18px}}
+@media(max-width:350px){#app #side .brand .wordmark{font-size:15px}#app .chat-head .icon{width:28px}}
+@media(max-width:800px){
+ #app .chat-head{box-shadow:none}
+ #app .list{box-shadow:0 -22px 0 var(--tone);position:relative}
+ #app .chat-head,#app .pin-line{z-index:2}
+}
+.account-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0}
+.account-tools b{font:600 13px system-ui;color:var(--accent)}
+.own-pass{display:grid;gap:13px}
+.own-pass label{font:500 14px system-ui}
+.own-pass input{width:100%;padding:12px;margin-top:6px;border-radius:12px;border:1px solid var(--line);color:var(--text);background:var(--panel2)}
+.own-pass p{font-size:13px;line-height:1.5}
+dialog.wallet.premium .settings-list [hidden],dialog.wallet.premium p[hidden]{display:none!important}
+dialog.wallet.premium:has(.dc-tabs){width:min(94vw,500px);max-height:88dvh;overflow:auto;scrollbar-width:thin}
+.dc-balance,.dc-tabs{display:flex;align-items:center;gap:4px}
+.dc-balance{justify-content:space-between;padding:8px 5px 12px;color:var(--soft);font-size:14px}
+.dc-tabs{padding:4px;background:var(--field);border:1px solid var(--stroke);border-radius:16px}
+dialog.wallet.premium .dc-tabs button{flex:1 1 auto;font:600 clamp(11px,3vw,14px) system-ui;padding:10px 2px;width:auto;margin:0;color:var(--ink);background:transparent;border:none;box-shadow:none;border-radius:12px}
+dialog.wallet.premium .dc-tabs button[aria-pressed=true]{background:#5141cf;color:white;box-shadow:0 3px 9px #32278536}
+dialog.wallet.premium .hub-find{margin:10px 0 4px}
+.dc-plan{text-align:left;padding:18px;margin-top:9px;border-radius:20px;color:white;background:radial-gradient(circle at 99% 0%,#91deed,transparent 45%),linear-gradient(125deg,#174080,#4366da);font-size:13px;line-height:1.6}
+.dc-plan.tier2{background:radial-gradient(circle at 98% 5%,#de85d4,transparent 45%),linear-gradient(125deg,#25184e,#7444cb)}
+.dc-plan b,.dc-plan small{display:block}
+.dc-plan b{font-size:23px;letter-spacing:-.6px}
+.dc-plan small{font-size:13px;margin-bottom:7px}
+dialog.wallet.premium .settings-list .dc-plan button{background:white;color:#292453;width:auto;font-size:14px;margin:14px 0 0;min-height:38px}
+dialog.wallet.premium .settings-list button span{flex-shrink:0}
+/* Settings shell: keep navigation visible while each list scrolls. */
+dialog.wallet.premium[open]:has(.dc-heading){
+ display:flex;flex-direction:column;width:min(96vw,540px);height:min(91dvh,790px);max-height:94dvh;
+ padding:clamp(12px,3vw,22px);overflow:hidden;box-sizing:border-box;
+ background:color-mix(in srgb,var(--sheet) 94%,var(--field));border-radius:25px;
+}
+.dc-heading{display:flex;gap:9px;align-items:center;justify-content:space-between;padding-bottom:12px}
+dialog.wallet.premium .dc-heading .settings-title{position:static;padding:0;font-size:clamp(18px,5vw,24px);min-height:0;letter-spacing:-.7px;background:transparent}
+.dc-heading .dc-balance{margin-left:auto;flex-direction:column;align-items:end;gap:0;padding:0;font-size:12px}
+.dc-heading .dc-balance b{color:var(--ink)}
+dialog.wallet.premium .dc-heading button{width:36px;height:36px;min-height:36px;border-radius:50%;padding:0;line-height:1;font-size:23px;margin:0}
+dialog.wallet.premium .hub-find{position:static;flex:none;margin:10px 0;height:42px;background:var(--field);border-color:var(--stroke)}
+dialog.wallet.premium .settings-list{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;padding:0 1px 16px}
+.dc-tabs button:nth-child(2)[aria-pressed=true]{background:#1468ba!important}
+.dc-tabs button:nth-child(3)[aria-pressed=true]{background:#7238c3!important}
+dialog.wallet.premium .settings-list .dc-option{justify-content:flex-start;gap:11px;padding:8px 12px;font-size:14px;min-height:51px;border-radius:14px;margin:5px 0;overflow-wrap:anywhere}
+.dc-option svg{box-sizing:content-box;width:18px;height:18px;flex:none;background:#329cf51a;color:var(--focus);padding:7px;border-radius:10px}
+[data-plan="2"] .dc-option svg{background:#ab71ff25}
+.settings-list .dc-option span{margin-left:auto;font-size:13px}
+.dc-plan{margin:0;isolation:isolate;position:relative;overflow:hidden;padding:14px 17px;line-height:1.45}
+.dc-plan>svg{position:absolute;right:4%;top:12%;width:78px;height:78px;opacity:.28;transform:rotate(12deg);z-index:-1}
+.dc-plan:after{content:"";position:absolute;right:-65px;top:-48px;border:1px solid #ffffff4f;border-radius:50%;width:220px;height:220px;box-shadow:0 0 0 19px #ffffff0f,0 0 0 43px #ffffff09;z-index:-1}
+dialog.wallet.premium .settings-list .dc-plan button{min-height:34px;margin-top:10px;padding:7px 13px}
+dialog.wallet.premium .settings-list h3{margin:12px 4px 7px}
+dialog.wallet.premium .settings-list button:focus-visible,.dc-tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
+@media(max-height:470px){dialog.wallet.premium[open]:has(.dc-heading){display:block;overflow:auto}dialog.wallet.premium .settings-list{overflow:visible}}
+dialog.wallet.premium h2.dc-checkout{display:flex;justify-content:center;align-items:center;gap:8px;padding:16px 4px;color:white;-webkit-text-fill-color:white;background:linear-gradient(110deg,#163b86,#196cc6);border-radius:18px;font-size:clamp(21px,5vw,27px);margin-bottom:14px}
+dialog.wallet.premium h2.dc-checkout.tier2{background:linear-gradient(110deg,#37195e,#873fc4)}
+.dc-checkout svg{width:26px;height:26px}
+dialog.wallet.premium .dc-prices button.term{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-radius:14px;font-size:15px;margin:6px 0}
+dialog.wallet.premium .dc-prices button.term[aria-pressed=true]{color:white;background:#5241bd;border-color:transparent;-webkit-text-fill-color:white}
+dialog.wallet.premium .dc-prices button.term[aria-pressed=true] b{color:white}
+dialog.wallet.premium .dc-prices button.term b{font-size:14px}

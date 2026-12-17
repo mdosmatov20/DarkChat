@@ -1,0 +1,48 @@
+:root { --bg:#0b1020; --panel:#121a30; --panel2:#1a2440; --line:#25304f; --theirs:#1c2744; --text:#eef2ff; --muted:#93a0c4;
+  --accent:#3b82f6; --accent2:#2dd4bf; --mine-a:#2563eb; --mine-b:#0d9488; --radius:20px; }
+:root[data-theme="light"] { --bg:#eef3fb; --panel:#fff; --panel2:#e8eefa; --line:#d8e1f2; --theirs:#fff; --text:#101828; --muted:#5b6785; }
+body { font-family: "Segoe UI Variable", Inter, system-ui, sans-serif; }
+button, input, textarea, select { font-family: inherit; }
+.bubble { border-radius: 20px 20px 20px 6px; box-shadow: 0 2px 10px rgb(0 0 0 / .14); }
+.msg.mine .bubble { border-radius: 20px 20px 6px 20px; }
+.me-card { margin: 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel2); }
+.icon { border-radius: 12px; }
+input, textarea { border-radius: 14px !important; }
+.wallet input { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #8886; }
+.wallet button{border:0;border-radius:12px;background:var(--panel2);color:var(--text)}.wallet button:first-of-type{background:linear-gradient(120deg,var(--mine-a),var(--mine-b));color:#fff}.wallet button:disabled{opacity:.5}
+.adm { max-width: 1180px; }
+.adm .stat { border-radius: 18px; padding: 16px; background: linear-gradient(145deg, var(--panel), var(--panel2)); }
+.adm .stat b { font-size: 28px; color: var(--accent); }
+.adm .atab, .adm .btn { border-radius: 12px; }
+.adm .atab.active { background: linear-gradient(120deg, var(--mine-a), var(--mine-b)); color: #fff; border-color: transparent; }
+.adm .tbl { border-radius: 18px; }
+.adm th { text-transform: none; letter-spacing: 0; }
+.adm tbody tr:hover { background: var(--panel2); }
+.ai-key{border:0;border-radius:10px;padding:7px 10px;white-space:nowrap;cursor:pointer;color:#fff;background:linear-gradient(120deg,var(--mine-a),var(--mine-b))}
+.wallet.premium{box-sizing:border-box;width:min(410px,94vw);max-height:92dvh;overflow:auto;background:radial-gradient(ellipse at top right,#493971,transparent 65%),#17182a;color:#faf8ff;border:1px solid #605681;border-radius:24px;padding:clamp(16px,5vw,26px)}
+.wallet.premium::backdrop{background:#050717b8;backdrop-filter:blur(5px)}
+.wallet.premium h2{color:#ffda85;margin:0 0 12px;font-size:26px}
+.wallet.premium p{color:#c8c5dd;font-size:14px;line-height:1.45}
+.wallet.premium button{min-height:44px;background:#292a40;color:white;font-weight:600}
+.wallet.premium button.term{display:flex;justify-content:space-between;border:1px solid #48485e;padding:15px;background:#222339}
+.wallet.premium .term b{color:#ffda85}
+.wallet.premium button[aria-pressed=true]{background:#443b6b;border-color:#b3a4ff}
+.wallet.premium button.redeem{background:#8464ee}
+.wallet.premium button:disabled{opacity:.55;cursor:default}
+.wallet.premium .perk-nav{display:flex;gap:5px;flex-wrap:wrap}
+.wallet.premium .perk-nav button{flex:1 1 28%;font-size:13px;padding:6px;background:#373350}
+.wallet.premium section{overflow-wrap:anywhere}
+.wallet.premium code{display:block;background:#111424;padding:12px;user-select:all;word-break:break-all}
+.wallet.premium input{font-size:16px;background:#16172b;color:white;border-radius:10px}
+.wallet.premium progress{width:100%;accent-color:#ad91ff}
+:root[data-skin=aurora]{--mine-a:#00746f;--mine-b:#415bd8;--accent:#20b7a5;--accent2:#33c5d5}
+:root[data-skin=sunset]{--mine-a:#a53358;--mine-b:#bf561f;--accent:#e05d73;--accent2:#ed934d}
+:root[data-skin=aurora] .msg.mine .bubble{background:linear-gradient(125deg,#00746f,#415bd8);color:white}
+:root[data-skin=sunset] .msg.mine .bubble{background:linear-gradient(125deg,#a53358,#bf561f);color:white}
+.avatar[data-frame]{position:relative;overflow:visible;outline:2px solid var(--ring,#60dbff);outline-offset:2px;animation:ringGlow 2.8s ease-in-out infinite alternate}
+.avatar[data-frame] img{border-radius:inherit}
+.avatar[data-frame]::after{position:absolute;right:-4px;top:-6px;content:"☄";background:#17172a;color:var(--ring,#60dbff);border-radius:50%;font-size:13px;line-height:18px;text-align:center;width:18px}
+.avatar[data-frame=prism]{--ring:#dd97ff}.avatar[data-frame=prism]::after{content:"◆"}
+.avatar[data-frame=crown]{--ring:#ffce63}.avatar[data-frame=crown]::after{content:"♛"}
+@keyframes ringGlow{from{box-shadow:0 0 2px var(--ring,#60dbff)}to{box-shadow:0 0 15px var(--ring,#60dbff)}}
+@media(prefers-reduced-motion:reduce){.avatar[data-frame]{animation:none}}

@@ -1,0 +1,6 @@
+.ice-brand{display:block;width:min(245px,95%);height:auto;margin:0 auto;filter:drop-shadow(0 3px 8px #12396744)}
+:root:not([data-look=purple]) .ice-brand{padding:6px 14px;background:linear-gradient(130deg,#0c2847,#17537a);border-radius:20px}
+#authForm .wordmark{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.ice-mark{width:36px;height:36px;object-fit:contain}
+.adm-top h1::before{content:"";display:inline-block;background:url('/DarkChat-Ice-Icon.png') center/contain no-repeat;width:34px;height:34px;vertical-align:middle;margin-right:8px}
+@media(max-width:420px){.ice-mark{width:29px;height:29px}.ice-brand{max-width:195px}}

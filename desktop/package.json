@@ -1,0 +1,9 @@
+{
+  "name": "darkchat-desktop",
+  "productName": "DarkChat",
+  "version": "1.4.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "45.6.2" }
+}
